@@ -1,0 +1,11 @@
+<?php
+
+$conn = mysqli_connect("localhost","root","","ccsr_db",3307);
+
+if(!$conn){
+    die("Connection Failed");
+}
+
+mysqli_autocommit($conn, TRUE);
+
+?>

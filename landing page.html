@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>College of Computer Studies & Research | BCA Department</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f7ff;
+    color:#222;
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    background:rgba(13,27,42,0.9);
+    backdrop-filter: blur(10px);
+    color:white;
+    box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:20px;
+    letter-spacing:1px;
+}
+
+.logo-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+    border-radius:50%;
+    background:white;
+    padding:4px;
+}
+
+nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+    position:relative;
+    transition:0.3s;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00b4d8;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    animation:bgSlider 20s infinite;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.60);
+    z-index:-1;
+}
+
+.hero-content{
+    max-width:850px;
+    z-index:2;
+}
+
+@keyframes bgSlider{
+
+    0%{
+        background-image:url('./images/ChatGPT Image May 20, 2026, 04_01_27 PM.png');
+        transform:scale(1);
+    }
+
+    25%{
+        background-image:url('./images/Gemini_Generated_Image_2li03c2li03c2li0.png');
+        transform:scale(1.05);
+    }
+
+    50%{
+        background-image:url('./images/img (2).png');
+        transform:scale(1.08);
+    }
+
+    75%{
+        background-image:url('./images/Gemini_Generated_Image_yr3wlvyr3wlvyr3w.png');
+        transform:scale(1.05);
+    }
+
+    100%{
+        background-image:url('./images/ChatGPT Image May 20, 2026, 03_57_22 PM.png');
+        transform:scale(1);
+    }
+}
+
+.hero h2{
+    font-size:55px;
+    animation:fadeDown 1s ease;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:18px;
+    max-width:750px;
+    animation:fadeUp 1s ease;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:14px 35px;
+    background:linear-gradient(135deg,#00b4d8,#0077b6);
+    color:white;
+    border:none;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,180,216,0.3);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 15px 35px rgba(0,180,216,0.5);
+}
+
+/* GENERAL SECTION */
+
+.section{
+    padding:100px 80px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:38px;
+    margin-bottom:20px;
+    color:#0d1b2a;
+}
+
+.section p{
+    max-width:850px;
+    margin:auto;
+    color:#555;
+    line-height:1.8;
+}
+
+/* ABOUT */
+
+.about-box{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* SYLLABUS */
+
+.syllabus-section{
+    padding:100px 20px;
+    background:#f8fbff;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.title h2{
+    font-size:40px;
+    color:#0d1b2a;
+}
+
+.title p{
+    color:#666;
+    margin-top:10px;
+}
+
+.syllabus-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.year-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.year-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+.year-card::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:6px;
+    background:linear-gradient(to right,#00b4d8,#0077b6);
+    top:0;
+    left:0;
+}
+
+.year-card h3{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0077b6;
+    font-size:28px;
+}
+
+.semester-box{
+    background:#f8fbff;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    transition:0.3s;
+    border:1px solid #dbefff;
+}
+
+.semester-box:hover{
+    background:#eef7ff;
+    transform:scale(1.02);
+}
+
+.semester-box h4{
+    color:#0d1b2a;
+    margin-bottom:12px;
+    font-size:20px;
+}
+
+.semester-box ul{
+    list-style:none;
+}
+
+.semester-box ul li{
+    margin:10px 0;
+    color:#444;
+    position:relative;
+    padding-left:22px;
+    text-align:left;
+}
+
+.semester-box ul li::before{
+    content:'✔';
+    position:absolute;
+    left:0;
+    color:#00b4d8;
+}
+
+/* PLACEMENTS */
+
+.placement-count{
+    color:#0077b6;
+    font-size:32px;
+    margin-top:-10px;
+    margin-bottom:30px;
+    font-weight:700;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+    margin-top:50px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #00b4d8;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#0d1b2a;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#555;
+}
+
+/* CONTACT */
+
+.contact-box{
+    background:white;
+    max-width:800px;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+
+footer{
+    background:#0d1b2a;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    padding:15px 20px;
+}
+
+header h1{
+    font-size:16px;
+    text-align:center;
+}
+
+nav{
+    margin-top:10px;
+}
+
+nav a{
+    margin:0 8px;
+    font-size:13px;
+}
+
+.hero h2{
+    font-size:38px;
+}
+
+.hero p{
+    font-size:16px;
+}
+
+.section{
+    padding:80px 20px;
+}
+
+.title h2{
+    font-size:32px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo-section">
+
+        <img src="images/download-removebg-preview (2).png" class="logo">
+
+        <h1>College of Computer Studies & Research | BCA Department</h1>
+
+        <img src="images/download_3-removebg-preview.png" class="logo">
+
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#placements">Placements</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+    <h2>Build Your Future in BCA</h2>
+
+    <p>
+        College of Computer Studies & Research prepares students for successful careers
+        in Software Development, Artificial Intelligence, Cloud Computing,
+        Cyber Security, and modern technologies.
+    </p>
+
+    <!-- APPLY NOW BUTTON LINK -->
+
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf8ZAO_tleIfveobtClrZkh-ms1230VGNKyT8vCqj7nV3GW9Q/viewform?usp=header" class="btn">Apply Now</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <div class="about-box">
+
+        <h2>About BCA</h2>
+
+        <p>
+            Bachelor of Computer Applications (BCA) is a professional 3-year undergraduate
+            degree program focused on computer science, software development,
+            programming languages, databases, networking, and web technologies.
+            The course helps students build strong technical and practical skills
+            required in the modern IT industry.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SYLLABUS -->
+
+<section class="syllabus-section" id="syllabus">
+
+    <div class="title">
+        <h2>BCA Course Structure</h2>
+        <p>Semester-wise curriculum designed for industry-ready IT professionals.</p>
+    </div>
+
+    <div class="syllabus-container">
+
+        <!-- FIRST YEAR -->
+
+        <div class="year-card">
+
+            <h3>First Year</h3>
+
+            <div class="semester-box">
+
+                <h4>Semester 1</h4>
+
+                <ul>
+                    <li>Problem Solving Techniques</li>
+                    <li>Mathematical Foundations To Computer Studies - I</li>
+                    <li>Digital Marketing</li>
+                    <li>Computer Architecture</li>
+                    <li>Web Technology</li>
+                    <li>Professional Ethics</li>
+                    <li>General English - I (Univ Code)</li>
+                    <li>Indian Knowledge System (Univ Code)</li>
+                    <li>Co-Curricular Course (Univ Code)</li>
+                </ul>
+
+            </div>
+
+            <div class="semester-box">
+
+                <h4>Semester 2</h4>
+
+                <ul>
+                    <li>Data Structures</li>
+                    <li>Mathematical Foundations To Computer Studies - II</li>
+                    <li>Programming With Python</li>
+                    <li>Digital Marketing</li>
+                    <li>Introduction To Open Source Technology</li>
+                    <li>Operating System</li>
+                    <li>Object Oriented Programming Using Java</li>
+                    <li>Environmental Studies and Sustainability</li>
+                    <li>General English - II (Univ Code)</li>
+                    <li>Co-Curricular Course (Univ Code)</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- SECOND YEAR -->
+
+        <div class="year-card">
+
+            <h3>Second Year</h3>
+
+            <div class="semester-box">
+
+                <h4>Semester 3</h4>
+
+                <ul>
+                    <li>Probability & Statistics</li>
+                    <li>Database Management System</li>
+                    <li>Advanced Web Designing</li>
+                    <li>Design Thinking & Innovation</li>
+                    <li>Basics of Data Analysis using Spreadsheet (OEC)</li>
+                    <li>मराठी भाषेचा परिचय - भाग १ (AEC)</li>
+                    <li>National Cadets Corps (NCC) Studies – III</li>
+                </ul>
+
+            </div>
+
+            <div class="semester-box">
+
+                <h4>Semester 4</h4>
+
+                <ul>
+                    <li>Advanced Java Programming</li>
+                    <li>Mobile Programming</li>
+                    <li>Design & Analysis of Algorithm</li>
+                    <li>Data Visualization (OEC)</li>
+                    <li>Web Content Management Systems (OEC)</li>
+                    <li>Graphic Design (OEC)</li>
+                    <li>Introduction to Microprocessor and Microcontroller</li>
+                    <li>मराठी भाषेचा परिचय - भाग २ (AEC)</li>
+                    <li>Digital Literacy and E-waste Management</li>
+                    <li>NSS Volunteers Special Camp</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- THIRD YEAR -->
+
+        <div class="year-card">
+
+            <h3>Third Year</h3>
+
+            <div class="semester-box">
+
+                <h4>Semester 5</h4>
+
+                <ul>
+                    <li>Java Programming</li>
+                    <li>Python Programming</li>
+                    <li>Software Engineering</li>
+                    <li>Web Technologies</li>
+                    <li>Computer Networks</li>
+                    <li>Cyber Security</li>
+                    <li>Mini Project / Practical</li>
+                </ul>
+
+            </div>
+
+            <div class="semester-box">
+
+                <h4>Semester 6</h4>
+
+                <ul>
+                    <li>Artificial Intelligence</li>
+                    <li>Advanced Web Development</li>
+                    <li>Industrial Training</li>
+                    <li>Machine Learning</li>
+                    <li>Cloud Computing</li>
+                    <li>Mobile Application Development</li>
+                    <li>Major Project</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PLACEMENTS -->
+
+<section class="section" id="placements">
+
+    <h2>Placed Students</h2>
+
+    <h3 class="placement-count">138+ Students Placed</h3>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="images/WhatsApp Image 2026-05-21 at 10.41.38 AM.jpeg">
+            <h3>Sneha Bhagat</h3>
+            <p>Security Facility Centre</p>
+        </div>
+
+        <div class="card">
+            <img src="images/WhatsApp Image 2026-05-21 at 10.43.14 AM.jpeg">
+            <h3>Asiya Sangaonkar</h3>
+            <p>Software Engineer - Vyosim TechLab</p>
+        </div>
+
+        <div class="card">
+            <img src="images/WhatsApp Image 2026-05-21 at 10.42.15 AM.jpeg">
+            <h3>Mayuri Palav</h3>
+            <p>Softmusk Pvt. Ltd.</p>
+        </div>
+
+        <div class="card">
+            <img src="images/WhatsApp Image 2026-05-21 at 10.46.45 AM.jpeg">
+            <h3>Lavanya Naik</h3>
+            <p>Associate Admin Executive</p>
+        </div>
+
+        <div class="card">
+            <img src="images/WhatsApp Image 2026-05-21 at 10.45.03 AM.jpeg">
+            <h3>Gayatri Chendvankar</h3>
+            <p>Computer Teacher</p>
+        </div>
+
+        <div class="card">
+            <img src="images/WhatsApp Image 2026-05-21 at 10.45.56 AM.jpeg">
+            <h3>Purva Gawade</h3>
+            <p>Assistant Software Engineer - TCS</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+    <div class="contact-box">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            📧 Email: wccsrbca@gmail.com
+            <br><br>
+
+            📞 Phone: +91 83908 21120
+            <br><br>
+
+            📍 College of Computer Studies & Research, Sawantwadi
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 College of Computer Studies & Research | BCA Department
+</footer>
+
+</body>
+</html>
